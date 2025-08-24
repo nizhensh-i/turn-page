@@ -1,0 +1,17 @@
+html,
+body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+::view-transition-new(root),
+::view-transition-old(root) {
+    /* 关闭默认动画，否则影响自定义动画的执行 */
+    animation: none !important;
+}
+
+/*黑暗模式下，让旧节点的层级变高，否则会导致动画出不来*/
+.dark::view-transition-old(root) {
+    z-index: 100;
+}
